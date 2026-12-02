@@ -31,7 +31,7 @@ export function Hero() {
         <motion.img
           whileHover={{ scale: 1.05 }}
           transition={{ type: "spring", stiffness: 400, damping: 25 }}
-          src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=200&q=80"
+          src="/profile.jpg"
           alt="Thy Thern"
           className="w-14 h-14 rounded-2xl object-cover border border-zinc-200 dark:border-zinc-800 shadow-xs"
         />
