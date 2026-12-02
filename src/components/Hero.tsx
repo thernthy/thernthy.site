@@ -37,14 +37,14 @@ export function Hero() {
         />
         <div className="space-y-1">
           <p className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-            Thy Thern <span className="text-zinc-400 font-normal">(Phanet)</span>
+            Thy Thern <span className="text-zinc-400 font-normal">(Thy)</span>
           </p>
           <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 text-xs font-medium text-zinc-600 dark:text-zinc-400">
             <span className="relative flex h-2 w-2">
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
             </span>
-            Available for projects & security engineering
+            security engineering
           </div>
         </div>
       </motion.div>
