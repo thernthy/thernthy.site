@@ -12,7 +12,7 @@ export const PROJECTS = [
     description:
       "A web platform project. Visit the platform to learn more about its purpose and features.",
     tags: ["Web Platform"],
-    status: "relested"
+    status: "released"
     link: "https://sievphovweb.thernthy.site/about",
     year: "2026",
   },
