@@ -2,13 +2,41 @@ import React from "react";
 import { motion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 
+export type ProjectStatus = "released" | "in-development";
+
 interface ProjectCardProps {
   title: string;
   description: string;
   tags: string[];
   link: string;
   year: string;
+  status?: ProjectStatus;
 }
+
+const STATUS_CONFIG: Record<
+  ProjectStatus,
+  {
+    label: string;
+    badgeClass: string;
+    dotClass: string;
+    pulse: boolean;
+  }
+> = {
+  released: {
+    label: "Released",
+    badgeClass:
+      "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/20",
+    dotClass: "bg-emerald-500",
+    pulse: false,
+  },
+  "in-development": {
+    label: "In Development",
+    badgeClass:
+      "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/20",
+    dotClass: "bg-amber-500",
+    pulse: true,
+  },
+};
 
 export function ProjectCard({
   title,
@@ -16,7 +44,10 @@ export function ProjectCard({
   tags,
   link,
   year,
+  status = "released",
 }: ProjectCardProps) {
+  const currentStatus = STATUS_CONFIG[status];
+
   return (
     <motion.a
       href={link}
@@ -35,9 +66,40 @@ export function ProjectCard({
       />
 
       <div className="flex flex-col justify-between h-full space-y-6">
-        <div className="flex items-center justify-between text-xs text-zinc-500 font-mono">
-          <span>{year}</span>
-          <div className="w-8 h-8 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-zinc-700 dark:text-zinc-300 transition-colors group-hover:bg-zinc-900 group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-zinc-950">
+        <div className="flex items-center justify-between gap-2 text-xs text-zinc-500 font-mono">
+          <div className="flex items-center gap-2.5">
+            <span>{year}</span>
+
+            <motion.span
+              variants={{
+                initial: { scale: 1, y: 0 },
+                hover: { scale: 1.03, y: -1 },
+              }}
+              transition={{ type: "spring", stiffness: 450, damping: 25 }}
+              className={`inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full border font-sans text-[11px] font-medium ${currentStatus.badgeClass}`}
+            >
+              <span className="relative flex h-2 w-2">
+                {currentStatus.pulse && (
+                  <motion.span
+                    aria-hidden="true"
+                    className={`absolute inline-flex h-full w-full rounded-full opacity-75 ${currentStatus.dotClass}`}
+                    animate={{ scale: [1, 1.9, 1], opacity: [0.75, 0, 0.75] }}
+                    transition={{
+                      duration: 2,
+                      repeat: Infinity,
+                      ease: "easeInOut",
+                    }}
+                  />
+                )}
+                <span
+                  className={`relative inline-flex rounded-full h-2 w-2 ${currentStatus.dotClass}`}
+                />
+              </span>
+              {currentStatus.label}
+            </motion.span>
+          </div>
+
+          <div className="w-8 h-8 rounded-full bg-zinc-100 dark:bg-zinc-800 flex items-center justify-center text-zinc-700 dark:text-zinc-300 transition-colors group-hover:bg-zinc-900 group-hover:text-white dark:group-hover:bg-white dark:group-hover:text-zinc-950 shrink-0">
             <motion.div
               variants={{ initial: { x: 0, y: 0 }, hover: { x: 2, y: -2 } }}
               transition={{ type: "spring", stiffness: 400, damping: 25 }}
