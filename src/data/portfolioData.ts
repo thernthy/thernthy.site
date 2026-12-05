@@ -21,7 +21,7 @@ export const PROJECTS = [
     description:
       "Multi-tenant e-commerce & POS platform featuring Telegram Mini Apps, dynamic custom domains, and real-time WebSocket synchronization.",
     tags: ["Web Platform"],
-    status: "Deverlope"
+    status: "in-development"
     link: "https://github.com",
     year: "2026",
   },
