@@ -12,7 +12,7 @@ export const PROJECTS = [
     description:
       "A web platform project. Visit the platform to learn more about its purpose and features.",
     tags: ["Web Platform"],
-    status: "released"
+    status: "released",
     link: "https://sievphovweb.thernthy.site/about",
     year: "2026",
   },
@@ -21,7 +21,7 @@ export const PROJECTS = [
     description:
       "Multi-tenant e-commerce & POS platform featuring Telegram Mini Apps, dynamic custom domains, and real-time WebSocket synchronization.",
     tags: ["Web Platform"],
-    status: "in-development"
+    status: "in-development",
     link: "https://github.com",
     year: "2026",
   },
