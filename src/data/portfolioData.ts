@@ -12,6 +12,7 @@ export const PROJECTS = [
     description:
       "A web platform project. Visit the platform to learn more about its purpose and features.",
     tags: ["Web Platform"],
+    status: "relested"
     link: "https://sievphovweb.thernthy.site/about",
     year: "2026",
   },
@@ -19,15 +20,8 @@ export const PROJECTS = [
     title: "Grab One Platform",
     description:
       "Multi-tenant e-commerce & POS platform featuring Telegram Mini Apps, dynamic custom domains, and real-time WebSocket synchronization.",
-    tags: ["Next.js", "Fastify", "TypeScript", "PostgreSQL", "Redis"],
-    link: "https://github.com",
-    year: "2026",
-  },
-  {
-    title: "SecureEdge Infrastructure",
-    description:
-      "Enterprise container deployment pipeline with automated Traefik v3 ingress routing, Prometheus metrics, and Grafana telemetry dashboards.",
-    tags: ["Docker", "Traefik", "Prometheus", "Grafana"],
+    tags: ["Web Platform"],
+    status: "Deverlope"
     link: "https://github.com",
     year: "2026",
   },
